@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>See You Soon! - Forest Friends</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Chewy&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Bubblegum Sans', cursive;
+            height: 100vh;
+            width: 100vw;
+            background: linear-gradient(to bottom, #bae6fd, #a7f3d0);
+            overflow: hidden; /* Page is fixed now */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: fixed;
+            font-size: 3rem;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cloud-1 { top: 10%; left: 10%; animation-duration: 4s; }
+        .cloud-2 { top: 20%; right: 15%; animation-duration: 5s; animation-delay: 1s; }
+        .star-1 { top: 30%; left: 20%; animation-duration: 3.5s; animation-delay: 0.5s; }
+        .star-2 { bottom: 30%; right: 20%; animation-duration: 4.5s; animation-delay: 1.5s; }
+        .heart { top: 15%; left: 50%; animation-duration: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 800px;
+            padding: 40px 20px;
+            width: 100%;
+        }
+
+        /* Title */
+        .title {
+            font-family: 'Chewy', cursive;
+            font-size: 3.5rem;
+            color: #7c3aed;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+            animation: bounce-in 0.8s ease-out;
+        }
+
+        @keyframes bounce-in {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .message {
+            font-size: 1.8rem;
+            color: #065f46;
+            margin-bottom: 30px;
+            font-weight: 600;
+            animation: fade-in 1s ease-out 0.3s both;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Character Container */
+        .character-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 350px;
+            margin: 0 auto 30px auto;
+            animation: fade-in 1.2s ease-out 0.6s both;
+        }
+
+        .character-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .loading-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px 40px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color: #7c3aed;
+            z-index: 5;
+        }
+
+        /* Speech Bubble */
+        .speech-bubble {
+            position: relative;
+            background: white;
+            padding: 25px 35px;
+            border-radius: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            margin: 20px auto 30px auto;
+            max-width: 500px;
+            animation: fade-in 1.5s ease-out 0.9s both;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 15px solid white;
+        }
+
+        .speech-text {
+            font-size: 1.5rem;
+            color: #7c3aed;
+            font-weight: 600;
+        }
+
+        /* Button */
+        .login-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Bubblegum Sans', cursive;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(124,58,237,0.4);
+            transition: all 0.3s ease;
+            animation: fade-in 1.8s ease-out 1.2s both;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .login-button:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 12px 30px rgba(124,58,237,0.5);
+            background: linear-gradient(135deg, #6d28d9, #9333ea);
+        }
+
+        .login-button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Decorations -->
+    <div class="floating-element cloud-1">☁️</div>
+    <div class="floating-element cloud-2">☁️</div>
+    <div class="floating-element star-1">⭐</div>
+    <div class="floating-element star-2">✨</div>
+    <div class="floating-element heart">💖</div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="title">Goodbye! 👋</h1>
+        <p class="message">Thanks for talking to me, friends!</p>
+
+        <div class="character-container" id="characterContainer">
+            <div id="loadingMessage" class="loading-message">Loading... ⏳</div>
+        </div>
+
+        <div class="speech-bubble">
+            <p class="speech-text">🌟 Meet you again! I'll be waiting for you! 🌟</p>
+        </div>
+
+        <a href="login.html" class="login-button">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            Login Again
+        </a>
+    </div>
+
+    <!-- Three.js Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+    <script>
+        let scene, camera, renderer, model, mixer, clock;
+
+        function init3D() {
+            const container = document.getElementById('characterContainer');
+            scene = new THREE.Scene();
+            clock = new THREE.Clock();
+
+            camera = new THREE.PerspectiveCamera(
+                45,
+                container.clientWidth / container.clientHeight,
+                0.1,
+                1000
+            );
+            camera.position.set(0, 0.5, 5);
+
+            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
+            scene.add(ambientLight);
+
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(5, 5, 5);
+            scene.add(directionalLight);
+
+            const hemisphereLight = new THREE.HemisphereLight(0xffffff, 0x444444, 1);
+            scene.add(hemisphereLight);
+
+            animate();
+        }
+
+        function loadModel() {
+            const loader = new THREE.GLTFLoader();
+
+            loader.load(
+                'models/Hi.glb',
+                (gltf) => {
+                    model = gltf.scene;
+
+                    model.scale.set(1.8, 1.8, 1.8);
+                    model.position.set(0, -1.5, 0);
+                    scene.add(model);
+
+                    if (gltf.animations?.length > 0) {
+                        mixer = new THREE.AnimationMixer(model);
+                        gltf.animations.forEach(clip => mixer.clipAction(clip).play());
+                    }
+
+                    document.getElementById('loadingMessage').style.display = 'none';
+                },
+                (progress) => {
+                    const percent = ((progress.loaded / progress.total) * 100).toFixed(0);
+                    document.getElementById('loadingMessage').textContent = `Loading... ${percent}%`;
+                },
+                () => {
+                    document.getElementById('loadingMessage').innerHTML = `
+                        <div style="color:#dc2626;">
+                            ⚠️ Character not found!<br>
+                            <small>Place Hi.glb in models/ folder</small>
+                        </div>`;
+                }
+            );
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (mixer) mixer.update(clock.getDelta());
+            if (model) model.position.y = -1.5 + Math.sin(Date.now() * 0.001) * 0.1;
+
+            renderer.render(scene, camera);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            init3D();
+            loadModel();
+        });
+    </script>
+
+</body>
+</html>
